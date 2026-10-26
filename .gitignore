@@ -1,0 +1,19 @@
+# 로컬 전용 (공개 금지)
+key/
+*.pem
+*.crx
+LOCAL_NOTES.md
+
+# 업로드 제외 키워드 폴더·파일
+test/
+**/*backup*
+**/*sample*
+
+# 실제 Export 결과물 (예시는 examples/ 의 *_example.csv 만)
+beacon_debugger_*.csv
+aa_debugger_*.csv
+
+# OS / 편집기
+desktop.ini
+Thumbs.db
+.DS_Store

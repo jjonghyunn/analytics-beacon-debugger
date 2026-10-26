@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- options.html / 2026-10-26  Jonghyun Park w/ Claude -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>Beacon Debugger · 수집 서버 권한</title>
+    <style>
+      body { font: 13px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1f2328; background: #fff; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      p { margin: 6px 0; color: #57606a; }
+      code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; }
+      textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, monospace; padding: 6px; }
+      button { padding: 4px 12px; cursor: pointer; }
+      ul { padding-left: 18px; }
+      li { margin: 4px 0; }
+      li button { margin-left: 8px; padding: 0 8px; }
+      .msg { min-height: 1.5em; color: #0969da; }
+    </style>
+  </head>
+  <body>
+    <h1>수집 서버 권한 (자체 도메인)</h1>
+    <p>기본으로 감시하는 도메인: <code>*.omtrdc.net</code>, <code>*.2o7.net</code>, <code>*.adobedc.net</code>, <code>*.google-analytics.com</code>, <code>*.analytics.google.com</code></p>
+    <p>사이트가 자체 수집 서버(예: <code>smetrics.example.com</code>, 서버사이드 GTM)를 쓰면 여기에 추가하세요.
+      추가한 도메인은 개발자도구를 열기 전·페이지 이동 직전에 나간 콜까지 잡힙니다. (추가하지 않아도 개발자도구가 열려 있는 동안 끝난 요청은 잡힙니다.)</p>
+
+    <h2 style="font-size: 14px">추가</h2>
+    <textarea id="hosts" rows="4" spellcheck="false" placeholder="smetrics.example.com&#10;*.example.com"></textarea>
+    <p><button id="add">권한 요청</button> <span id="msg" class="msg"></span></p>
+
+    <h2 style="font-size: 14px">추가된 도메인</h2>
+    <ul id="granted"></ul>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Analytics Beacon Debugger",
+  "version": "1.0",
+  "description": "Adobe Analytics(AppMeasurement / AEP Web SDK)·GA4 수집 콜을 개발자도구 패널에서 확인하는 디버거. 상시 페이지 주입 없음 (링크 지연은 옵션).",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuUlt3GZ+PBEQFVD4Mavud+w2/JRWffJh9mct7KiIEJVWhnPFxh+CbA23STLc8bpxvikJ+lC9dr1nqH2myyGMyTlp8EXzd54tGAfSc+zEtG8+cjRFeRrvsUR9fsNydhMyBkGiY3NQuKMU9tRBqsaBnr+5H4RTLJhd63dEyQ5JjEhUmczh/l5gQ4AyCbp7tV4VTgRBiu9P97crOpKG9DCYQQcGQGnHeaj1XQX0MNJrKsn/RV21e3CINEXINsxLmzfyv0VObWtpvBaFfVw51ciua3BNouMc3wmrzfK1ZoWls9/aG+c/H6354/zKWnj9tyUDwCMMJywdULUY8SC3pSewmwIDAQAB",
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": [
+    "*://*.omtrdc.net/*",
+    "*://*.2o7.net/*",
+    "*://*.adobedc.net/*",
+    "*://*.google-analytics.com/*",
+    "*://*.analytics.google.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "devtools_page": "devtools.html",
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

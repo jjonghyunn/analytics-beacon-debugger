@@ -1,0 +1,54 @@
+﻿Timestamp,Event Type,Page Name,Source,Link Name,Variable,Value
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,Channel,shop
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,Page URL,https://www.example.com/us/shop/
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,JavaScript Version,JS-2.22.0
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,Report Suites,"examplers.global,examplers.us"
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,Tracking Server,metrics.example.com
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,Method,GET
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,prop7,shop
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,eVar1,us
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,eVar41,home|hero
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,event1,(set)
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,event5,2
+2026-10-26 10:15:03.120,PAGE VIEW,us:shop:home,Legacy AA,,contextData.a.cv,1
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Event Name,page_view
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Measurement ID,G-EXAMPLE01
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Page Title,Shop Home
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Page URL,https://www.example.com/us/shop/
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Client ID,123456789.1700000000
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Session ID,1700000000
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Session Count,2
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Session Engaged,1
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Tracking Server,region1.google-analytics.com
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Endpoint,/g/collect
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,Method,POST
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,ep.page_type,home
+2026-10-26 10:15:03.532,PAGE VIEW,Shop Home,GA4,,up.member_tier,gold
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,Link Type,Custom Link
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,JavaScript Version,JS-2.22.0
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,Report Suites,"examplers.global,examplers.us"
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,Tracking Server,metrics.example.com
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,Method,POST
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,eVar20,hero_cta
+2026-10-26 10:15:08.350,LINK CLICK,us:shop:home,Legacy AA,shop:hero:buy now,event10,(set)
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Event Name,select_item
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Measurement ID,G-EXAMPLE01
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Page Title,Shop Home
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Page URL,https://www.example.com/us/shop/
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Client ID,123456789.1700000000
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Session ID,1700000000
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Session Count,2
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Session Engaged,1
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Engagement Time (ms),5120
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Tracking Server,region1.google-analytics.com
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Endpoint,/g/collect
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Method,POST
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1,SKU-001
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 ID,SKU-001
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 Name,Example Headphones
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 Brand,Example
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 Category,1Audio
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 Price,199
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,Product 1 Quantity,1
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,ep.link_text,Buy now
+2026-10-26 10:15:08.361,EVENT,Shop Home,GA4,select_item,ep.value,199
