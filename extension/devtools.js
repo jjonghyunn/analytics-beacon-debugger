@@ -21,6 +21,8 @@
   const seen = new Map(); // url+body → ts
   const tabId = chrome.devtools.inspectedWindow.tabId;
   let port = null;
+  let clearedAt = 0;
+  const received = new Set(); // 재연결 시 이미 전달된 webRequest 제외
 
   chrome.storage.local.get({ patterns: null }, (s) => {
     if (Array.isArray(s.patterns) && s.patterns.length) patterns = s.patterns;
@@ -42,6 +44,12 @@
 
   // 두 경로(webRequest / DevTools)로 같은 요청이 오면 먼저 온 것만 쓴다
   function push(raw) {
+    if (raw.ts < clearedAt) return;
+    if (raw.id) {
+      if (received.has(raw.id)) return;
+      received.add(raw.id);
+      if (received.size > MAX_BUFFER) received.delete(received.values().next().value);
+    }
     const key = `${raw.url}\n${raw.body}`;
     const prev = seen.get(key);
     if (prev !== undefined && Math.abs(raw.ts - prev) < SAME_REQUEST_WINDOW_MS) return;
@@ -141,7 +149,20 @@
     getBuffer: () => buffer.slice(),
     clearBuffer: () => {
       buffer.length = 0;
-      if (port) port.postMessage({ type: "clear" });
+      seen.clear();
+      received.clear();
+      clearedAt = Date.now();
+      try {
+        if (port) {
+          port.postMessage({ type: "clear" });
+          return;
+        }
+      } catch {
+        // 포트가 끊기고 재연결되기 전에도 워커에 삭제 요청을 보낸다.
+      }
+      chrome.runtime.sendMessage({ type: "clear", tabId }).catch(() => {
+        console.warn("Beacon Debugger: 세션 기록 삭제 요청에 실패했습니다.");
+      });
     },
     subscribe(fn) {
       listeners.add(fn);

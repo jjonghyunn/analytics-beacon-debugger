@@ -16,6 +16,13 @@ Adobe Analytics(Legacy AppMeasurement `/b/ss/`, AEP Web SDK `/ee/`·`/v1/collect
 | 기본 감시 도메인 | `*.omtrdc.net`, `*.2o7.net`, `*.adobedc.net`, `*.google-analytics.com`, `*.analytics.google.com` |
 | 추가 도메인 | 자체 수집 서버(CNAME, 서버사이드 GTM 등)는 **수집 서버 권한** 페이지에서 사용자가 추가 (`optional_host_permissions`) |
 
+### F12를 열기 전의 기록
+
+Chrome 102 이상에서는 확장에 수집 권한이 있는 요청의 URL과 본문을 탭별로 `chrome.storage.session`에 임시 보관합니다. 백그라운드 서비스 워커가 종료돼도 같은 브라우저 세션에서 F12를 열면 기록을 복원합니다. CSV나 XLSX 파일을 자동으로 만들지 않습니다.
+
+- Clear(페이지 이동 시 자동 Clear 포함) 또는 탭 닫기로 해당 탭의 기록을 지웁니다. 브라우저 재시작, 확장 새로고침·업데이트·비활성화 시 모든 임시 기록이 사라집니다.
+- 탭별 최대 3,000개 요청을 보관합니다. [Chrome 세션 저장 한도](https://developer.chrome.com/docs/extensions/reference/api/storage#property-session)는 확장 전체 10MB(Chrome 111 이하는 1MB)로, 공간이 부족하면 탭 구분 없이 오래된 요청부터 지웁니다. 추정 크기가 한도의 절반을 넘는 단일 요청은 실시간으로만 전달합니다.
+
 ## 설치
 
 1. `chrome://extensions` → 우측 상단 **개발자 모드** ON
@@ -111,4 +118,5 @@ Adobe Analytics(Legacy AppMeasurement `/b/ss/`, AEP Web SDK `/ee/`·`/v1/collect
 
 | 버전 | 내용 |
 |---|---|
+| v1.1 | 서비스 워커 재시작 후 탭별 비콘 복원, 재연결 중복 방지, Clear와 탭 종료 시 세션 기록 삭제 |
 | v1.0 | 첫 공개 버전 — DevTools 패널(ID 고정, 목록·상세·필터·CSV·설정·테마), `webRequest` 수집(요청 시각 순 정렬), 링크 지연 옵션(Navigation API), **GA4 수집**(배치 분리·Event Params·User Properties·items), 자체 수집 서버 도메인 권한 페이지 |
