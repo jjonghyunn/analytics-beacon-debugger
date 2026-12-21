@@ -1,9 +1,10 @@
 // background.js
-// 2026-10-26  Jonghyun Park w/ Claude
+// 2026-12-21  Jonghyun Park w/ Claude
 //
 // webRequest 로 수집 요청(Adobe / GA4)을 "나가는 순간" 기록한다 (body 포함).
 // DevTools 의 onRequestFinished 는 요청이 끝나야 알려 주기 때문에, 클릭 직후 다른 사이트로
-// 이동하면 그 클릭 콜이 늦게 오거나 빠진다. 이 경로가 그 빈틈을 메운다. 페이지 주입은 없다.
+// 이동하면 그 클릭 콜이 늦게 오거나 빠진다. 이 경로가 그 빈틈을 메운다.
+// sendBeacon 의 Blob 본문은 webRequest 로 읽을 수 없어, 사용자가 추가한 도메인에만 page-hook.js 를 넣어 받는다.
 //
 // 감시 범위 = 확장이 호스트 권한을 가진 도메인. 기본은 manifest host_permissions(Adobe·GA 공용 도메인)이고,
 // 자체 수집 서버(CNAME)는 options.html 에서 사용자가 권한을 추가한다. 권한이 없는 도메인 요청은
@@ -15,6 +16,8 @@
 // 수집 엔드포인트 경로만 통과 (identity·Target 등 다른 콜은 버린다)
 const COLLECT_PATH_RE = /\/b\/ss\/|\/ee\/|\/v1\/(collect|interact)|\/g\/collect/;
 const MAX_PER_TAB = 3000; // DevTools 를 열기 전까지 탭별로 보관할 최대 건수
+
+const MAX_PAGE_BODY = 1024 * 1024; // 페이지에서 받은 본문의 최대 글자 수
 
 // ════ 내부 사용 ════
 const PREFIX = "beacon:";
@@ -122,6 +125,47 @@ chrome.webRequest.onBeforeRequest.addListener(
   { urls: ["<all_urls>"] },
   ["requestBody"]
 );
+
+// ─── Blob 본문 수집용 페이지 스크립트 ───
+const PAGE_SCRIPTS = [
+  { id: "page-relay", js: ["page-relay.js"], world: "ISOLATED" },
+  { id: "page-hook", js: ["page-hook.js"], world: "MAIN" },
+];
+
+// 사용자가 추가한 도메인에만 등록한다 (manifest 기본 도메인은 제외)
+async function syncPageScripts() {
+  const base = new Set(chrome.runtime.getManifest().host_permissions);
+  const { origins = [] } = await chrome.permissions.getAll();
+  const matches = origins.filter((o) => !base.has(o)).sort();
+  const ids = PAGE_SCRIPTS.map((s) => s.id);
+  const current = await chrome.scripting.getRegisteredContentScripts({ ids });
+  const same = (s) => JSON.stringify([...s.matches].sort()) === JSON.stringify(matches);
+  if (matches.length ? current.length === ids.length && current.every(same) : !current.length) return;
+  if (current.length) await chrome.scripting.unregisterContentScripts({ ids: current.map((s) => s.id) });
+  if (!matches.length) return;
+  await chrome.scripting.registerContentScripts(
+    PAGE_SCRIPTS.map((s) => ({ ...s, matches, runAt: "document_start", allFrames: true }))
+  );
+}
+
+let syncing = Promise.resolve();
+function queueSync() {
+  syncing = syncing.then(syncPageScripts).catch((error) => {
+    console.warn(`Beacon Debugger: 페이지 스크립트를 등록하지 못했습니다. ${error.message}`);
+  });
+}
+queueSync();
+chrome.permissions.onAdded.addListener(queueSync);
+chrome.permissions.onRemoved.addListener(queueSync);
+
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (msg?.type !== "page-beacon" || !sender.tab || sender.tab.id < 0) return;
+  const { url, body, ts } = msg;
+  if (typeof url !== "string" || typeof body !== "string" || !Number.isFinite(ts)) return;
+  if (body.length > MAX_PAGE_BODY || !COLLECT_PATH_RE.test(url.split("?")[0])) return;
+  const raw = { url, method: "POST", body, ts, via: "page", id: crypto.randomUUID() };
+  enqueue(() => record(sender.tab.id, raw));
+});
 
 // devtools.js 가 "aa-<tabId>" 이름으로 연결한다
 chrome.runtime.onConnect.addListener((port) => {

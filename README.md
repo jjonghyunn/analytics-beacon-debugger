@@ -1,18 +1,19 @@
 # Analytics Beacon Debugger  
-<sub>2026-10-26  Jonghyun Park w/ Claude</sub>  
+<sub>2026-12-21  Jonghyun Park w/ Claude</sub>  
 
 Adobe Analytics(Legacy AppMeasurement `/b/ss/`, AEP Web SDK `/ee/`·`/v1/collect`·`/v1/interact`)와 **GA4(`/g/collect`)** 수집 콜(beacon)을 **크롬 개발자도구(F12) 안의 패널**에서 확인하는 확장 프로그램입니다.
 
-- 기본 상태에서 **페이지에 스크립트를 넣지 않습니다.** (예외: 사용자가 켜는 "링크 지연" 옵션) 요청은 두 경로로 읽기만 합니다.
+- 기본 상태에서 **페이지에 스크립트를 넣지 않습니다.** (예외: 사용자가 추가한 도메인의 `sendBeacon` 본문 읽기, 사용자가 켜는 "링크 지연" 옵션) 요청은 아래 경로로 읽기만 합니다.
   - `webRequest` (background.js): 호스트 권한이 있는 수집 도메인으로 요청이 **나가는 순간** body 까지 기록합니다. 요청이 일단 나가기만 하면, 직후 페이지가 이동해도 빠지지 않습니다.
   - DevTools 네트워크 API (devtools.js): 요청이 끝난 뒤 들어옵니다. 알려진 수집 경로(`/b/ss/`, `/ee/`, `/g/collect` 등)는 도메인과 상관없이 잡힙니다.
-  - 두 경로로 같은 요청(같은 URL + body)이 들어오면 1건으로 합칩니다.
+  - 페이지 스크립트 (page-hook.js): **사용자가 추가한 도메인에만** 들어갑니다. AEP Web SDK 는 클릭 콜을 `sendBeacon` + Blob 으로 보내는 경우가 있는데, 크롬이 Blob 본문을 `webRequest` 에 주지 않아 페이지에서 본문을 복사합니다. 전송 자체는 바꾸지 않습니다.
+  - 여러 경로로 같은 요청(같은 URL + body)이 들어오면 1건으로 합칩니다.
 - manifest 에 `key` 를 넣어 **확장 ID 를 고정**했습니다. 폴더를 옮기거나 다른 PC 에서 로드해도 ID 가 같습니다.
 
 | 항목 | 값 |
 |---|---|
 | 확장 ID (고정) | `hhnfncogkpieinfgoddmieompppdgadc` |
-| 권한 | `storage`, `webRequest` |
+| 권한 | `storage`, `webRequest`, `scripting` |
 | 기본 감시 도메인 | `*.omtrdc.net`, `*.2o7.net`, `*.adobedc.net`, `*.google-analytics.com`, `*.analytics.google.com` |
 | 추가 도메인 | 자체 수집 서버(CNAME, 서버사이드 GTM 등)는 **수집 서버 권한** 페이지에서 사용자가 추가 (`optional_host_permissions`) |
 
@@ -36,7 +37,11 @@ Chrome 102 이상에서는 확장에 수집 권한이 있는 요청의 URL과 �
 사이트가 `smetrics.example.com` 같은 자체 도메인으로 수집 콜을 보내면:
 
 1. 패널 **설정 → 수집 서버 권한** (또는 `chrome://extensions` → 카드의 **세부정보 → 확장 프로그램 옵션**)
-2. 도메인을 한 줄에 하나씩 입력 → **권한 요청** → 크롬 확인 창에서 허용
+2. **수집 서버와 보고 있는 페이지의 도메인을 모두** 한 줄에 하나씩 입력 (둘 다 `example.com` 아래면 `*.example.com` 한 줄) → **권한 요청** → 크롬 확인 창에서 허용
+
+크롬은 요청을 받는 도메인과 보내는 페이지 도메인에 모두 권한이 있어야 확장에 요청을 알려 줍니다. 수집 서버만 추가하면 개발자도구를 열기 전 콜은 잡히지 않습니다.
+
+도메인을 추가한 뒤 이미 열려 있던 페이지는 **새로고침**해야 클릭 콜 본문까지 잡힙니다.
 
 추가하지 않아도 개발자도구가 열려 있는 동안 끝난 요청은 잡힙니다. 추가하면 **개발자도구를 열기 전 콜**과 **페이지 이동 직전에 나가 끝나지 못한 콜**까지 잡힙니다. 도메인을 코드에 넣지 않으므로, 사이트마다 코드를 고칠 필요가 없습니다.
 
@@ -99,6 +104,7 @@ Chrome 102 이상에서는 확장에 수집 권한이 있는 요청의 URL과 �
 |---|---|
 | `extension/manifest.json` | MV3, `devtools_page`, `options_page`, background, 고정 `key` |
 | `extension/background.js` | `webRequest` 로 수집 요청을 보내는 순간 기록 → 탭별 보관 → DevTools 로 전달 |
+| `extension/page-hook.js` / `page-relay.js` | 추가한 도메인의 페이지에서 `sendBeacon` Blob 본문 복사 → background 로 전달 |
 | `extension/devtools.js` | DevTools 가 열려 있는 동안 수집 요청을 모아 두고 패널에 전달. 링크 지연 주입 |
 | `extension/parser.js` | 요청 → hit 변환(Adobe / GA4), CSV 생성 (순수 함수) |
 | `extension/panel.html` / `panel.css` / `panel.js` | 패널 UI |
@@ -111,12 +117,13 @@ Chrome 102 이상에서는 확장에 수집 권한이 있는 요청의 URL과 �
 - **"매니페스트 파일이 없거나 읽을 수 없습니다"**: repo 루트를 선택한 경우입니다. `manifest.json` 이 바로 들어 있는 **`extension`** 폴더를 선택하세요.
 - **패널 탭이 안 보임**: 확장을 로드한 뒤 이미 열려 있던 개발자도구는 닫았다가 다시 열어야 합니다.
 - **아무것도 안 잡힘**: ① 일시정지 상태인지 ② 개발자도구를 연 뒤 새로고침했는지 ③ GA4 라면 설정의 "GA4 이벤트도 수집" 이 켜져 있는지 ④ 수집 경로가 표준과 다르면 설정의 수집 URL 패턴에 추가했는지 확인
-- **개발자도구를 열기 전 콜 / 이동 직전 콜만 빠짐**: 자체 수집 서버 도메인이면 위 "자체 수집 서버 도메인 추가" 를 하세요.
+- **개발자도구를 열기 전 콜 / 이동 직전 콜만 빠짐**: 위 "자체 수집 서버 도메인 추가" 대로 수집 서버와 페이지 도메인이 모두 추가돼 있는지 확인하세요.
 - **페이지 이동을 일으키는 클릭 콜만 안 잡힘** (ESC 로 이동을 멈추면 잡힘): 콜이 나가기도 전에 페이지가 넘어가는 경우입니다. 상단 **링크 지연을 2초**로 켜고 다시 클릭하세요. 확인이 끝나면 다시 끄세요.
 
 ## 버전 이력
 
 | 버전 | 내용 |
 |---|---|
+| v1.2 | 추가한 도메인에서 `sendBeacon` Blob 본문 수집(개발자도구를 열기 전 클릭 콜), 도메인 권한 요청이 항상 거부되던 오류 수정, 페이지 도메인도 추가하도록 안내 수정 |
 | v1.1 | 서비스 워커 재시작 후 탭별 비콘 복원, 재연결 중복 방지, Clear와 탭 종료 시 세션 기록 삭제 |
 | v1.0 | 첫 공개 버전 — DevTools 패널(ID 고정, 목록·상세·필터·CSV·설정·테마), `webRequest` 수집(요청 시각 순 정렬), 링크 지연 옵션(Navigation API), **GA4 수집**(배치 분리·Event Params·User Properties·items), 자체 수집 서버 도메인 권한 페이지 |

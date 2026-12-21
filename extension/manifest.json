@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Analytics Beacon Debugger",
-  "version": "1.1",
-  "description": "Adobe Analytics(AppMeasurement / AEP Web SDK)·GA4 수집 콜을 개발자도구 패널에서 확인하는 디버거. 상시 페이지 주입 없음 (링크 지연은 옵션).",
+  "version": "1.2",
+  "description": "Adobe Analytics(AppMeasurement / AEP Web SDK)·GA4 수집 콜을 개발자도구 패널에서 확인하는 디버거. 페이지 스크립트는 사용자가 추가한 도메인에만 넣는다.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuUlt3GZ+PBEQFVD4Mavud+w2/JRWffJh9mct7KiIEJVWhnPFxh+CbA23STLc8bpxvikJ+lC9dr1nqH2myyGMyTlp8EXzd54tGAfSc+zEtG8+cjRFeRrvsUR9fsNydhMyBkGiY3NQuKMU9tRBqsaBnr+5H4RTLJhd63dEyQ5JjEhUmczh/l5gQ4AyCbp7tV4VTgRBiu9P97crOpKG9DCYQQcGQGnHeaj1XQX0MNJrKsn/RV21e3CINEXINsxLmzfyv0VObWtpvBaFfVw51ciua3BNouMc3wmrzfK1ZoWls9/aG+c/H6354/zKWnj9tyUDwCMMJywdULUY8SC3pSewmwIDAQAB",
-  "permissions": ["storage", "webRequest"],
+  "permissions": ["storage", "webRequest", "scripting"],
   "host_permissions": [
     "*://*.omtrdc.net/*",
     "*://*.2o7.net/*",

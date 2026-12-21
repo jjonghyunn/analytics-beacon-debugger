@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- options.html / 2026-10-26  Jonghyun Park w/ Claude -->
+<!-- options.html / 2026-12-21  Jonghyun Park w/ Claude -->
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
@@ -20,11 +20,13 @@
   <body>
     <h1>수집 서버 권한 (자체 도메인)</h1>
     <p>기본으로 감시하는 도메인: <code>*.omtrdc.net</code>, <code>*.2o7.net</code>, <code>*.adobedc.net</code>, <code>*.google-analytics.com</code>, <code>*.analytics.google.com</code></p>
-    <p>사이트가 자체 수집 서버(예: <code>smetrics.example.com</code>, 서버사이드 GTM)를 쓰면 여기에 추가하세요.
+    <p>사이트가 자체 수집 서버(예: <code>smetrics.example.com</code>, 서버사이드 GTM)를 쓰면 <b>수집 서버와 보고 있는 페이지의 도메인을 모두</b> 추가하세요.
+      둘 다 <code>example.com</code> 아래에 있으면 <code>*.example.com</code> 한 줄이면 됩니다.
       추가한 도메인은 개발자도구를 열기 전·페이지 이동 직전에 나간 콜까지 잡힙니다. (추가하지 않아도 개발자도구가 열려 있는 동안 끝난 요청은 잡힙니다.)</p>
+    <p>추가한 도메인의 페이지에는 <code>sendBeacon</code> 본문을 읽는 작은 스크립트가 들어갑니다 (클릭 콜 수집용). 이미 열려 있던 페이지는 새로고침해야 적용됩니다. 도메인을 제거하면 다음 페이지부터 들어가지 않습니다.</p>
 
     <h2 style="font-size: 14px">추가</h2>
-    <textarea id="hosts" rows="4" spellcheck="false" placeholder="smetrics.example.com&#10;*.example.com"></textarea>
+    <textarea id="hosts" rows="4" spellcheck="false" placeholder="*.example.com"></textarea>
     <p><button id="add">권한 요청</button> <span id="msg" class="msg"></span></p>
 
     <h2 style="font-size: 14px">추가된 도메인</h2>
